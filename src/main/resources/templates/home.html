@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Translation Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark px-3">
+    <span class="navbar-brand mb-0 h1">AI Translation Platform</span>
+</nav>
+
+<div class="container mt-5">
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4>Create New Document</h4>
+            <form action="/document/create" method="post" class="d-flex gap-2">
+                <input type="text" name="title"
+                       class="form-control"
+                       placeholder="Enter document title"
+                       required>
+                <button class="btn btn-primary">Create</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4>Existing Documents</h4>
+            <ul class="list-group">
+                <li class="list-group-item"
+                    th:each="doc : ${documents}">
+                    <a th:href="@{/document/{id}(id=${doc.id})}"
+                       th:text="${doc.title}"
+                       class="text-decoration-none"></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
